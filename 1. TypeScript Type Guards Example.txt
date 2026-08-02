@@ -1,0 +1,72 @@
+1. TypeScript Type Guards Example
+Typescript
+
+Copy code
+// type-guards.ts
+
+// Define two types
+type Cat = { kind: 'cat'; meow: () => void };
+type Dog = { kind: 'dog'; bark: () => void };
+
+// Type guard function for Cat
+function isCat(animal: Cat | Dog): animal is Cat {
+  return animal.kind === 'cat';
+}
+
+// Example usage
+function speak(animal: Cat | Dog) {
+  if (isCat(animal)) {
+    animal.meow(); // TypeScript knows it's a Cat here
+  } else {
+    animal.bark(); // TypeScript knows it's a Dog here
+  }
+}
+
+// Test run
+const kitty: Cat = { kind: 'cat', meow: () => console.log('Meow!') };
+const doggo: Dog = { kind: 'dog', bark: () => console.log('Woof!') };
+
+speak(kitty); // Meow!
+speak(doggo); // Woof!
+Run:
+
+Bash
+
+Copy code
+tsc type-guards.ts && node type-guards.js
+2. Playwright + Jest Example
+Typescript
+
+Copy code
+// example.spec.ts
+import { test, expect } from '@playwright/test';
+
+test('homepage has title and link to intro page', async ({ page }) => {
+  await page.goto('https://playwright.dev/');
+
+  // Check title contains "Playwright"
+  await expect(page).toHaveTitle(/Playwright/);
+
+  // Click "Get started" link
+  await page.getByRole('link', { name: 'Get started' }).click();
+
+  // Verify URL contains "intro"
+  await expect(page).toHaveURL(/.*intro/);
+});
+Run:
+
+Bash
+
+Copy code
+# Install Playwright test runner
+npm init -y
+npm install --save-dev @playwright/test
+npx playwright install
+
+# Run tests
+npx playwright test example.spec.ts
+✅ Key Points
+
+Type Guards: Narrow union types at runtime for safer code.
+Playwright/Jest: Playwright has its own @playwright/test runner, but you can also integrate with Jest if needed.
+Both examples are minimal, runnable, and safe.
